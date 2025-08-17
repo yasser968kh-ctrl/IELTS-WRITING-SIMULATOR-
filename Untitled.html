@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>IELTS Writing Simulator</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .timer {
+            font-size: 20px;
+            color: darkorange;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: calc(100vh - 60px);
+        }
+
+        .question {
+            padding: 20px;
+            border-right: 1px solid #ddd;
+            overflow: auto;
+        }
+
+        .essay {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            resize: none;
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">📝 ***** Simulator</div>
+        <div class="timer" id="timer">60 minutes remaining</div><button>Submit</button>
+    </header>
+    <div class="container">
+        <div class="question" id="question">
+            <h2>WRITING **** 2</h2>
+            <p><strong>You should spend about 40 minutes ** **** task.</strong></p>
+            <p>**** ****** ***** that job ************ ** more ********* than job security, ***** some people think that they cannot always expect job satisfaction, a ********* *** is more important. ******* both views and give **** own opinion.</p>
+            <p><strong>You should ***** ** least 250 words.</strong></p>
+        </div>
+        <div class="essay"><textarea id="essay" placeholder="Type your essay here..."></textarea>
+            <footer>
+                <div id="wordCount">Words Count: 0</div>
+                <div><button>**** 1</button> <button data-mousedown="true">Task 2</button></div>
+            </footer>
+        </div>
+    </div>
+    <script>
+        let timeLeft = 60 * 60; // 60 minutes
+        const timerEl = document.getElementById("timer");
+        
+        function updateTimer() {
+          const mins = Math.ceil(timeLeft / 60);
+          timerEl.textContent = `${mins} minutes remaining`;
+          if (timeLeft > 0) timeLeft--;
+          else clearInterval(timer);
+        }
+        const timer = setInterval(updateTimer, 1000);
+        updateTimer();
+        
+        const essayBox = document.getElementById("essay");
+        const wordCountEl = document.getElementById("wordCount");
+        
+        essayBox.addEventListener("input", () => {
+          const words = essayBox.value.trim().split(/\s+/).filter(Boolean).length;
+          wordCountEl.textContent = `Words Count: ${words}`;
+        });
+        
+        function submitEssay() {
+          alert("Essay submitted!");
+        }
+        
+        function switchTask(task) {
+          if (task === 1) {
+            document.getElementById("question").innerHTML = `
+              <h2>WRITING TASK 1</h2>
+              <p><b>You ****** ***** about 20 minutes on this task.</b></p>
+              <p>Summarize the *********** by selecting and ********* the main features, and **** comparisons ***** relevant.</p>
+              <p><b>*** ****** ***** at least 150 words.</b></p>
+            `;
+          } else {
+            document.getElementById("question").innerHTML = `
+              <h2>******* TASK 2</h2>
+              <p><b>You should spend ***** 40 minutes ** this task.</b></p>
+              <p>Some ****** think that job satisfaction is **** important **** job security, while **** ****** ***** that they cannot ****** expect *** satisfaction, a permanent job is more important. Discuss both views and give **** own opinion.</p>
+              <p><b>You should write at least 250 words.</b></p>
+            `;
+          }
+        }
+    </script>
+
+<div style="color: red">Word to HTML trial - please <a href="https://wordtohtml.net/site/payment">Go PRO</a> to get whole HTML.</div>
+</body>
+
+</html>
